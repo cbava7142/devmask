@@ -1,5 +1,6 @@
 from fastapi.testclient import TestClient
 
+from devmask import __version__
 from devmask.mail_client import MailMessage, MailServiceError, Mailbox
 from devmask.server import create_app
 
@@ -38,7 +39,7 @@ class FakeMailClient:
 def test_health_and_ui_routes() -> None:
     app = create_app(FakeMailClient())
     client = TestClient(app)
-    assert app.version == "1.0.1"
+    assert app.version == __version__ == "1.0.2"
     assert client.get("/api/health").json() == {"status": "ok", "name": "DevMask"}
     html = client.get("/").text
     assert "Temporary inbox" in html

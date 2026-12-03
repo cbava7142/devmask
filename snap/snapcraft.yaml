@@ -20,7 +20,7 @@ apps:
 parts:
   devmask:
     plugin: python
-    source: ..
+    source: .
     python-packages:
       - fastapi
       - uvicorn

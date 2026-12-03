@@ -29,5 +29,5 @@ parts:
     override-build: |
       craftctl default
       mkdir -p "$CRAFT_PART_INSTALL/meta/gui"
-      cp assets/devmask.svg "$CRAFT_PART_INSTALL/meta/gui/devmask.svg"
-      cp assets/devmask.desktop "$CRAFT_PART_INSTALL/meta/gui/devmask.desktop"
+      cp "$CRAFT_PART_SRC/assets/devmask.svg" "$CRAFT_PART_INSTALL/meta/gui/devmask.svg"
+      cp "$CRAFT_PART_SRC/assets/devmask.desktop" "$CRAFT_PART_INSTALL/meta/gui/devmask.desktop"

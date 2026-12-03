@@ -36,7 +36,9 @@ class FakeMailClient:
 
 
 def test_health_and_ui_routes() -> None:
-    client = TestClient(create_app(FakeMailClient()))
+    app = create_app(FakeMailClient())
+    client = TestClient(app)
+    assert app.version == "1.0.1"
     assert client.get("/api/health").json() == {"status": "ok", "name": "DevMask"}
     html = client.get("/").text
     assert "Temporary inbox" in html

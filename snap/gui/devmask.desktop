@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=DevMask
+Comment=Disposable email inbox and synthetic QA identity generator
+Exec=devmask-gui
+Icon=${SNAP}/meta/gui/icon.png
+Terminal=false
+Categories=Development;Utility;

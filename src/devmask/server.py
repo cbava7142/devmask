@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from devmask import __version__
 from devmask.identity_gen import (
     COUNTRY_BY_CODE,
     country_options,
@@ -48,7 +49,7 @@ def _asset_dir() -> Path:
 
 
 def create_app(mail_client: MailClient | None = None) -> FastAPI:
-    app = FastAPI(title="DevMask", version="1.0.0")
+    app = FastAPI(title="DevMask", version=__version__)
     app.state.mail_client = mail_client or MailClient()
     app.state.mailbox = None
     app.mount("/assets", StaticFiles(directory=_asset_dir()), name="assets")

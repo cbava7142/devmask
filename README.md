@@ -27,14 +27,14 @@ The launcher uses Chrome, Brave, Chromium, or the system's default browser. The 
 ## CLI
 
 ```bash
-devmask identity --locale en_US --count 1 --json
+devmask identity --country PK --gender female --age-group 25-34 --count 1 --json
 devmask mail
 devmask serve --host 127.0.0.1 --port 8765
 ```
 
 `devmask mail` creates a temporary address and polls every five seconds until stopped with Ctrl+C. Mail uses mail.tm first and falls back to 1secmail. Those are external services; message availability, retention, and privacy are governed by each provider.
 
-Identity profiles are generated offline with Faker and support `en_US`, `en_GB`, `de_DE`, `en_PK`, `en_IN`, `fr_FR`, and `ja_JP`. Bulk generation is limited to 25 profiles. The Luhn-valid card number uses a reserved QA test prefix; it is not a payment credential.
+Identity profiles are generated offline with Faker for 25 country selections, with optional gender and age-group filters. Bulk generation is limited to 25 profiles. Phone formatting is country-aware; the Luhn-valid card number uses a reserved QA test prefix and is not a payment credential.
 
 ## Tests
 
@@ -51,7 +51,9 @@ The strict-confinement Snap package is built by `.github/workflows/snap.yml`. Pu
 
 ## Privacy
 
-DevMask is built for software QA testing and privacy protection. Do not use generated data for real accounts, payments, or identity verification. Disposable email providers are third-party services and should only be used for non-sensitive test messages.
+DevMask runs locally and does not collect or transmit personal data. Synthetic profiles are generated offline and are not stored by the application. Disposable mail requests are sent to mail.tm or 1secmail, whose independent terms and retention practices apply to addresses and message contents. Never use these inboxes for sensitive correspondence.
+
+Use DevMask only for authorized software QA and test accounts. Generated identities and test payment numbers are synthetic—not real credentials or payment instruments. Do not use them to impersonate anyone, bypass identity checks, conduct transactions, or access services without authorization. For details, open **Export / Settings → Privacy policy & legal notice** in the app.
 
 ## License
 

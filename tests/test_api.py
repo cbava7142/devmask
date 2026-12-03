@@ -38,7 +38,13 @@ class FakeMailClient:
 def test_health_and_ui_routes() -> None:
     client = TestClient(create_app(FakeMailClient()))
     assert client.get("/api/health").json() == {"status": "ok", "name": "DevMask"}
-    assert "Temporary inbox" in client.get("/").text
+    html = client.get("/").text
+    assert "Temporary inbox" in html
+    assert 'id="countrySelect"' in html
+    assert 'id="genderSelect"' in html
+    assert 'id="ageGroupSelect"' in html
+    assert 'id="privacy-policy"' in html
+    assert '<symbol id="icon-copy"' in html
     assert client.get("/assets/devmask.svg").status_code == 200
 
 
@@ -54,12 +60,21 @@ def test_mail_routes_require_address_then_return_messages() -> None:
     assert message.json()["html"] == "<p>Your code is 123456</p>"
 
 
-def test_identity_api_validates_locale_and_bulk_size() -> None:
+def test_identity_api_returns_country_options_and_validates_profiles() -> None:
     client = TestClient(create_app(FakeMailClient()))
-    generated = client.post("/api/identity/generate", json={"locale": "en_GB", "count": 2})
+    countries = client.get("/api/identity/countries").json()["countries"]
+    assert len(countries) >= 25
+    assert any(item["name"] == "Pakistan" and item["flag"] == "🇵🇰" for item in countries)
+    generated = client.post(
+        "/api/identity/generate",
+        json={"country": "GB", "count": 2, "gender": "female", "age_group": "25-34"},
+    )
     assert generated.status_code == 200
     assert len(generated.json()["identities"]) == 2
-    assert client.post("/api/identity/generate", json={"locale": "xx_XX"}).status_code == 422
+    assert all(item["gender"] == "female" and 25 <= item["age"] <= 34 for item in generated.json()["identities"])
+    assert client.post("/api/identity/generate", json={"country": "XX"}).status_code == 422
+    assert client.post("/api/identity/generate", json={"country": "US", "gender": "other"}).status_code == 422
+    assert client.post("/api/identity/generate", json={"country": "US", "age_group": "12-17"}).status_code == 422
     assert client.post("/api/identity/generate", json={"count": 26}).status_code == 422
 
 

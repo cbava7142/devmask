@@ -11,7 +11,7 @@ from typing import Sequence
 
 import uvicorn
 
-from devmask.identity_gen import SUPPORTED_LOCALES, generate_identities
+from devmask.identity_gen import AGE_GROUPS, COUNTRIES, GENDERS, generate_identities
 from devmask.mail_client import MailClient, MailServiceError, Mailbox
 
 logger = logging.getLogger("devmask")
@@ -51,7 +51,9 @@ def build_parser() -> argparse.ArgumentParser:
     mail_parser.add_argument("--interval", type=float, default=5.0, help="Poll interval in seconds (default: 5)")
 
     identity_parser = subparsers.add_parser("identity", help="Generate offline synthetic QA identities")
-    identity_parser.add_argument("--locale", choices=SUPPORTED_LOCALES, default="en_US")
+    identity_parser.add_argument("--country", choices=[country.code for country in COUNTRIES], default="US")
+    identity_parser.add_argument("--gender", choices=GENDERS, default="any")
+    identity_parser.add_argument("--age-group", choices=AGE_GROUPS, default="any")
     identity_parser.add_argument("--count", type=int, default=1)
     identity_parser.add_argument("--json", action="store_true", help="Print JSON (the default output format)")
 
@@ -74,7 +76,12 @@ def main(argv: Sequence[str] | None = None) -> None:
             print("\nStopped.")
     elif args.command == "identity":
         try:
-            identities = generate_identities(args.locale, args.count)
+            identities = generate_identities(
+                args.country,
+                args.count,
+                gender=args.gender,
+                age_group=args.age_group,
+            )
         except ValueError as exc:
             parser.error(str(exc))
         print(json.dumps(identities[0] if args.count == 1 else identities, indent=2))

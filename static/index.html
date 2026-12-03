@@ -44,7 +44,7 @@
     body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); }
     button, select { font: inherit; }
     button { color: inherit; cursor: pointer; }
-    .appbar { height: 76px; display: flex; align-items: center; gap: 20px; padding: 0 28px; border-bottom: 1px solid var(--outline); }
+    .appbar { height: 76px; display: flex; align-items: center; gap: 20px; padding: 0 28px 0 12px; border-bottom: 1px solid var(--outline); }
     .brand { display: flex; gap: 12px; align-items: center; min-width: 220px; font-size: 19px; font-weight: 680; letter-spacing: -.3px; }
     .brand-mark { width: 38px; height: 38px; border-radius: 13px; box-shadow: var(--shadow); }
     .searchbar { max-width: 720px; flex: 1; background: var(--surface-2); border-radius: 30px; display: flex; align-items: center; padding: 0 18px; gap: 12px; color: var(--muted); min-height: 48px; }
@@ -58,12 +58,12 @@
     .layout { display: flex; min-height: calc(100vh - 76px); }
     .rail { width: 248px; flex: 0 0 248px; padding: 22px 14px; transition: width .2s, flex-basis .2s; }
     .rail.collapsed { width: 86px; flex-basis: 86px; }
-    .rail-toggle { margin: 0 0 18px 8px; }
+    .rail-toggle { width: 40px; height: 40px; min-width: 40px; min-height: 40px; margin: 0 0 0 12px; }
     .nav-item { width: 100%; display: flex; align-items: center; gap: 16px; height: 52px; border: 0; border-radius: 0 26px 26px 0; padding: 0 18px; color: var(--muted); background: transparent; text-align: left; margin: 5px 0; white-space: nowrap; overflow: hidden; }
     .nav-item.active { background: var(--surface-3); color: var(--text); font-weight: 650; }
     .nav-item .nav-icon { width: 22px; display: inline-flex; align-items: center; justify-content: center; }
     .collapsed .nav-label { display: none; }
-    .main { flex: 1; min-width: 0; padding: 30px clamp(18px, 3vw, 48px) 42px; max-width: 1520px; }
+    .main { flex: 1; min-width: 0; padding: 28px clamp(18px, 3vw, 48px) 24px; }
     .heading-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
     h1 { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; margin: 0; letter-spacing: -.6px; font-weight: 620; }
     .subheading { color: var(--muted); margin: 7px 0 0; }
@@ -104,26 +104,43 @@
     .reading-sender { color: var(--muted); margin-bottom: 22px; }
     .mail-text { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
     .mail-frame { width: 100%; min-height: 360px; border: 0; border-radius: 12px; background: white; }
-    .identity-controls { display: flex; gap: 10px 12px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
-    .control-group { display: grid; gap: 5px; }
+    .identity-controls { display: flex; gap: 10px 12px; align-items: center; flex-wrap: wrap; margin-bottom: 0; }
+    #identityView .heading-row { margin-bottom: 14px; }
+    .control-group { display: grid; gap: 4px; }
     .control-group > label { color: var(--muted); font-size: 12px; padding-left: 3px; }
-    .select { min-height: 46px; border-radius: 14px; border: 1px solid var(--outline); background: var(--surface); color: var(--text); padding: 0 14px; }
-    .country-select { min-width: 258px; }
-    .gender-select { min-width: 172px; }
-    .age-select { min-width: 132px; }
-    .count-field { width: 92px; }
+    .select { min-height: 42px; border-radius: 14px; border: 1px solid var(--outline); background: var(--surface); color: var(--text); padding: 10px 14px; }
+    .select-wrap { position: relative; display: block; }
+    .select-wrap .select { width: 100%; appearance: none; -webkit-appearance: none; padding: 14px 36px 14px 16px; border-color: color-mix(in srgb, var(--outline) 88%, white 12%); box-shadow: inset 0 1px rgb(255 255 255 / 3%), 0 1px 2px rgb(0 0 0 / 12%); transition: border-color .16s, box-shadow .16s, background .16s; }
+    .select-wrap .select:hover { border-color: var(--primary); }
+    .select-wrap .select:focus-visible { outline: 2px solid color-mix(in srgb, var(--primary) 70%, transparent); outline-offset: 2px; }
+    .select-wrap .select-chevron { position: absolute; top: 50%; right: 12px; width: 16px; height: 16px; color: var(--muted); transform: translateY(-50%); pointer-events: none; }
+    .country-select { min-width: 210px; }
+    .gender-select { min-width: 132px; }
+    .age-select { min-width: 136px; }
+    .count-field { width: 72px; }
     .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
-    .profile-card { padding: 20px; }
-    .profile-heading { display: flex; align-items: center; gap: 13px; padding-bottom: 16px; border-bottom: 1px solid var(--outline); margin-bottom: 8px; }
+    .profile-grid.single-profile { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
+    .profile-grid.multi-profile { grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); margin-top: 16px; }
+    .profile-card { min-width: 0; padding: 18px; border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent); transition: border-color .18s, box-shadow .18s; }
+    .profile-card:hover { border-color: color-mix(in srgb, var(--primary) 46%, var(--outline)); box-shadow: 0 14px 32px rgb(0 0 0 / 16%); }
+    .profile-grid.single-profile .profile-card { width: 100%; }
+    .profile-heading { display: flex; align-items: center; gap: 13px; padding-bottom: 12px; border-bottom: 1px solid var(--outline); margin-bottom: 4px; }
     .profile-heading .avatar { width: 48px; height: 48px; font-size: 19px; background: color-mix(in srgb, var(--accent) 18%, var(--surface-2)); }
     .profile-heading h2 { font-size: 18px; margin: 0; }
     .profile-heading-meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
     .profile-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
-    .profile-field { display: grid; grid-template-columns: minmax(76px, 92px) minmax(0, 1fr) 32px; gap: 6px; align-items: center; min-height: 48px; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--outline) 32%, transparent); }
+    .profile-grid.single-profile .profile-fields { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 18px; }
+    .profile-field { display: grid; grid-template-columns: minmax(76px, 92px) minmax(0, 1fr) 32px; gap: 6px; align-items: center; min-height: 44px; padding: 5px 0; border-bottom: 1px solid color-mix(in srgb, var(--outline) 32%, transparent); }
     .field-label { color: var(--muted); font-size: 12px; }
     .field-value { overflow-wrap: anywhere; font-size: 13px; line-height: 1.4; white-space: pre-line; }
     .field-copy { min-width: 32px; min-height: 32px; }
-    .export-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .identity-toolbar { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+    .identity-toolbar .identity-controls { flex: 1 1 720px; gap: 8px 10px; justify-content: space-between; }
+    .identity-toolbar .identity-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+    .identity-toolbar .control-group > label { font-size: 11px; }
+    .identity-toolbar .pill { min-height: 40px; padding: 8px 12px; }
+    .qa-notice { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; padding: 7px 11px; border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--outline)); border-radius: 20px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .qa-notice .icon { width: 15px; height: 15px; color: var(--accent); }
     .settings-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
     .settings-card { padding: 22px; }
     .settings-card h2 { margin: 0 0 8px; font-size: 18px; }
@@ -132,6 +149,7 @@
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: .2s; background: var(--surface-3); color: var(--text); border-radius: 28px; padding: 12px 20px; box-shadow: var(--shadow); z-index: 3; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 12px; }
+    #identityView:not([hidden]) ~ .footer { margin-top: 16px; }
     .footer a { color: var(--primary); text-decoration: none; }
     .footer a:hover { text-decoration: underline; }
     [hidden] { display: none !important; }
@@ -159,11 +177,16 @@
       .message-tail { grid-column: 2; justify-content: space-between; }
       .mailbox-header { display: none; }
       .sender { max-width: 38%; }
-      .profile-grid, .profile-fields { grid-template-columns: 1fr; }
+      .profile-grid, .profile-grid.multi-profile, .profile-fields, .profile-grid.single-profile .profile-fields { grid-template-columns: 1fr; }
       .identity-controls { align-items: stretch; }
       .control-group { flex: 1 1 42%; }
       .control-group .select { width: 100%; min-width: 0; }
       .identity-controls > .pill { align-self: end; }
+      .identity-toolbar { align-items: stretch; padding: 12px; }
+      .identity-toolbar .identity-controls { flex-basis: 100%; }
+      .identity-toolbar .identity-actions { flex: 1 1 100%; }
+      .identity-toolbar .identity-actions .pill { flex: 1; }
+      .qa-notice { white-space: normal; }
     }
   </style>
 </head>
@@ -231,21 +254,23 @@
       </section>
       <section id="identityView" hidden>
         <div class="heading-row"><div><h1>Identity generator</h1><p class="subheading">Synthetic profiles, generated locally for software QA.</p></div></div>
-        <div class="identity-controls">
-          <div class="control-group"><label for="countrySelect">Country</label><select class="select country-select" id="countrySelect"><option value="">Loading countries…</option></select></div>
-          <div class="control-group"><label for="genderSelect">Gender</label><select class="select gender-select" id="genderSelect">
-            <option value="any">Any / Random</option><option value="male">Male (Boy)</option><option value="female">Female (Girl)</option>
-          </select></div>
-          <div class="control-group"><label for="ageGroupSelect">Age group</label><select class="select age-select" id="ageGroupSelect">
-            <option value="any">Any (18–80)</option><option value="18-24">18–24</option><option value="25-34">25–34</option><option value="35-44">35–44</option><option value="45-54">45–54</option><option value="55+">55+</option>
-          </select></div>
-          <div class="control-group"><label for="countInput">Profiles</label><input class="select count-field" id="countInput" type="number" min="1" max="25" value="1"></div>
-          <button class="pill" id="generateButton"><svg class="icon"><use href="#icon-sparkle"/></svg>Generate profiles</button>
-        </div>
-        <div class="notice">Generated details are synthetic. The payment number uses a reserved QA test prefix and is not a payment credential.</div>
-        <div class="export-actions">
-          <button class="pill tonal" id="copyJson" disabled><svg class="icon"><use href="#icon-copy"/></svg>Copy JSON</button>
-          <button class="pill secondary" id="downloadCsv" disabled><svg class="icon"><use href="#icon-download"/></svg>Download CSV</button>
+        <div class="identity-toolbar">
+          <div class="identity-controls">
+            <div class="control-group"><label for="countrySelect">Country</label><span class="select-wrap"><select class="select country-select" id="countrySelect"><option value="">Loading countries…</option></select><svg class="icon select-chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></span></div>
+            <div class="control-group"><label for="genderSelect">Gender</label><span class="select-wrap"><select class="select gender-select" id="genderSelect">
+              <option value="any">Any / Random</option><option value="male">Male (Boy)</option><option value="female">Female (Girl)</option>
+            </select><svg class="icon select-chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></span></div>
+            <div class="control-group"><label for="ageGroupSelect">Age group</label><span class="select-wrap"><select class="select age-select" id="ageGroupSelect">
+              <option value="any">Any (18–80)</option><option value="18-24">18–24</option><option value="25-34">25–34</option><option value="35-44">35–44</option><option value="45-54">45–54</option><option value="55+">55+</option>
+            </select><svg class="icon select-chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></span></div>
+            <div class="control-group"><label for="countInput">Profiles</label><input class="select count-field" id="countInput" type="number" min="1" max="25" value="1"></div>
+            <button class="pill" id="generateButton"><svg class="icon"><use href="#icon-sparkle"/></svg>Generate</button>
+          </div>
+          <div class="identity-actions">
+            <button class="pill tonal" id="copyJson" disabled><svg class="icon"><use href="#icon-copy"/></svg>Copy JSON</button>
+            <button class="pill secondary" id="downloadCsv" disabled><svg class="icon"><use href="#icon-download"/></svg>Download CSV</button>
+          </div>
+          <div class="qa-notice" title="All profile values and the payment number are synthetic test data."><svg class="icon"><use href="#icon-shield"/></svg>Synthetic QA data only · No real payments</div>
         </div>
         <div class="profile-grid" id="profileGrid"></div>
       </section>
@@ -454,11 +479,14 @@
     }
     const fieldLabels = {
       full_name: "Full name", username: "Username", password: "Password", date_of_birth: "Date of birth", age: "Age",
-      gender: "Gender", country: "Country", address: "Address", phone: "Phone",
+      gender: "Gender", country: "Country", address: "Street address", city_postal: "City / postal", phone: "Phone",
       company: "Company", job_title: "Job title", uuid: "UUID", ipv4: "IPv4", qa_test_card: "QA test card"
     };
     function renderIdentities() {
-      $("#profileGrid").innerHTML = state.identities.map((profile) => `
+      const grid = $("#profileGrid");
+      grid.classList.toggle("single-profile", state.identities.length === 1);
+      grid.classList.toggle("multi-profile", state.identities.length > 1);
+      grid.innerHTML = state.identities.map((profile) => `
         <article class="card profile-card">
           <div class="profile-heading"><div class="avatar">${escapeHtml(profile.country_flag || profile.full_name?.charAt(0) || "?")}</div>
             <div><h2>${escapeHtml(profile.full_name)}</h2><div class="profile-heading-meta">${escapeHtml(profile.country)} · ${escapeHtml(profile.gender)} · Age ${escapeHtml(profile.age)}</div></div></div>

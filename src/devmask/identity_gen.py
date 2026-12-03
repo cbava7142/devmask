@@ -186,7 +186,7 @@ def _first_name(faker: Faker, country_code: str, gender: str, rng: random.Random
     return first_name, surname
 
 
-def _format_address(faker: Faker, country: Country) -> str:
+def _format_address(faker: Faker, country: Country) -> tuple[str, str]:
     street = faker.street_address().replace("\n", ", ")
     city = faker.city()
     region = (
@@ -196,7 +196,7 @@ def _format_address(faker: Faker, country: Country) -> str:
     )
     postal_code = faker.postcode()
     city_line = ", ".join(part for part in (city, region, postal_code) if part)
-    return f"{street}\n{city_line}\n{country.name}"
+    return street, city_line
 
 
 def generate_identity(
@@ -222,6 +222,7 @@ def generate_identity(
         faker.seed_instance(rng.randrange(0, 2**32))
     first_name, surname = _first_name(faker, country, selected_gender, random_source)
     full_name = f"{first_name} {surname}"
+    street_address, city_postal = _format_address(faker, country_info)
     return {
         "full_name": full_name,
         "username": faker.user_name(),
@@ -232,7 +233,8 @@ def generate_identity(
         "country": country_info.name,
         "country_code": country_info.code,
         "country_flag": country_info.flag,
-        "address": _format_address(faker, country_info),
+        "address": street_address,
+        "city_postal": city_postal,
         "phone": _PHONE_FORMATS[country](random_source),
         "company": faker.company(),
         "job_title": faker.job(),

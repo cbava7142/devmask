@@ -57,7 +57,9 @@ def test_generates_country_specific_profile_and_phone(country: str) -> None:
     assert len(profile["uuid"]) == 36
     assert profile["qa_test_card"].startswith("400000")
     assert _is_luhn_valid(profile["qa_test_card"])
-    assert profile["address"].count("\n") == 2
+    assert profile["address"]
+    assert profile["city_postal"]
+    assert "\n" not in profile["address"]
     dob = date.fromisoformat(profile["date_of_birth"])
     assert profile["age"] == _actual_age(dob)
 

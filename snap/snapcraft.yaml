@@ -1,6 +1,6 @@
 name: devmask
 base: core24
-version: '1.0.1'
+version: '1.0.2'
 summary: Disposable email and synthetic QA identities
 description: |
   DevMask provides a local QA inbox and offline synthetic test profiles.

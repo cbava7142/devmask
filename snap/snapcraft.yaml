@@ -1,0 +1,33 @@
+name: devmask
+base: core24
+version: '1.0.0'
+summary: Disposable email and synthetic QA identities
+description: |
+  DevMask provides a local QA inbox and offline synthetic test profiles.
+  It is intended for software testing and privacy protection.
+grade: stable
+confinement: strict
+license: MIT
+
+apps:
+  devmask:
+    command: bin/devmask
+    plugs: [network, network-bind, desktop, desktop-legacy, wayland, x11, browser-support]
+  devmask-gui:
+    command: bin/devmask-gui
+    plugs: [network, network-bind, desktop, desktop-legacy, wayland, x11, browser-support]
+
+parts:
+  devmask:
+    plugin: python
+    source: ..
+    python-packages:
+      - fastapi
+      - uvicorn
+      - httpx
+      - faker
+    override-build: |
+      craftctl default
+      mkdir -p "$CRAFT_PART_INSTALL/meta/gui"
+      cp assets/devmask.svg "$CRAFT_PART_INSTALL/meta/gui/devmask.svg"
+      cp assets/devmask.desktop "$CRAFT_PART_INSTALL/meta/gui/devmask.desktop"

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=DevMask
+Comment=Disposable email and synthetic QA identities
+Exec=devmask-gui
+Icon=${SNAP}/meta/gui/devmask.svg
+Terminal=false
+Type=Application
+Categories=Development;Utility;
